@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>ADHD Digital Planner | Vault Planners · Life Bundle</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f4f7fb;
+      font-family: 'Inter', sans-serif;
+      color: #1e2a3e;
+      padding: 24px 20px 60px;
+    }
+
+    .planner-container {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    /* VAULT STYLE HEADER */
+    .vault-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .vault-header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #2b4f6c, #8b6b4d);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .vault-header p {
+      color: #5a6e7c;
+      font-weight: 500;
+      margin-top: 6px;
+      font-size: 0.9rem;
+    }
+
+    /* DAY CARD like second image */
+    .daily-hero {
+      background: #ffffff;
+      border-radius: 42px;
+      padding: 28px 32px;
+      margin-bottom: 40px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.04), 0 2px 4px rgba(0,0,0,0.02);
+      border: 1px solid #e9eef3;
+      transition: all 0.2s;
+    }
+    .daily-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .day-box {
+      background: #f0f4f9;
+      border-radius: 36px;
+      padding: 12px 28px;
+      text-align: center;
+      min-width: 120px;
+    }
+    .day-box .label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #5a6e7c;
+    }
+    .day-box .value {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1;
+      color: #2b4f6c;
+    }
+    .date-box {
+      background: #fef6e8;
+      border-radius: 36px;
+      padding: 12px 24px;
+      text-align: center;
+    }
+    .intention-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: #fafcff;
+      padding: 12px 20px;
+      border-radius: 60px;
+    }
+    .mood-chip {
+      background: #eef2f7;
+      border-radius: 40px;
+      padding: 8px 18px;
+      font-weight: 500;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.1s;
+      border: none;
+      font-family: inherit;
+    }
+    .mood-chip.active {
+      background: #2b4f6c;
+      color: white;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+    .today-intent-text {
+      font-weight: 600;
+      margin-right: 12px;
+    }
+
+    /* TAB NAVIGATION (clean) */
+    .tab-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+      background: white;
+      padding: 12px 20px;
+      border-radius: 60px;
+      justify-content: center;
+      border: 1px solid #dee6ef;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 8px 20px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: #2c3e50;
+      font-family: 'Inter', sans-serif;
+    }
+    .tab-btn.active {
+      background: #2b4f6c;
+      color: white;
+    }
+
+    /* panels */
+    .tab-pane {
+      display: none;
+      animation: fade 0.2s ease;
+    }
+    .tab-pane.active-pane {
+      display: block;
+    }
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(6px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    /* card style */
+    .section-card {
+      background: white;
+      border-radius: 32px;
+      padding: 24px 28px;
+      margin-bottom: 32px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.02), 0 1px 2px rgba(0,0,0,0.03);
+      border: 1px solid #eef2f8;
+    }
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      border-left: 5px solid #8b6b4d;
+      padding-left: 16px;
+      color: #1f3b4a;
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .grid-3col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 24px;
+    }
+
+    .journal-textarea {
+      width: 100%;
+      border-radius: 24px;
+      border: 1px solid #e2eaf1;
+      padding: 14px 18px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #fefefe;
+      resize: vertical;
+    }
+    .journal-textarea:focus {
+      outline: none;
+      border-color: #8b6b4d;
+    }
+
+    .checklist {
+      list-style: none;
+      margin-top: 8px;
+    }
+    .checklist li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .checklist input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #8b6b4d;
+    }
+
+    .habit-day {
+      background: #f9fbfd;
+      border-radius: 40px;
+      padding: 6px 12px;
+      font-size: 0.75rem;
+      border: 1px solid #e7edf3;
+    }
+
+    button.small-btn {
+      background: #eef2fa;
+      border: none;
+      font-size: 0.7rem;
+      padding: 6px 14px;
+      border-radius: 30px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-weight: 500;
+    }
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      font-size: 0.75rem;
+      color: #6f8e9e;
+    }
+    hr {
+      margin: 24px 0;
+      border-color: #ecf3f8;
+    }
+    @media (max-width: 700px) {
+      .daily-grid { flex-direction: column; align-items: stretch; }
+      .section-card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+<div class="planner-container">
+  <div class="vault-header">
+    <h1>📘 VAULT PLANNERS · LIFE BUNDLE</h1>
+    <p>ADHD Digital Planner · Wellness · Productivity · Finance · Monthly Reflection</p>
+  </div>
+
+  <!-- DAILY INTENTION CARD (exactly like second image style) -->
+  <div class="daily-hero">
+    <div class="daily-grid">
+      <div class="day-box">
+        <div class="label">DAY</div>
+        <div class="value" id="currentDay">09</div>
+      </div>
+      <div class="date-box">
+        <div class="label">DATE</div>
+        <div class="value" style="font-size:1.2rem; font-weight:700;" id="currentDateDisplay">THU - April 2026</div>
+      </div>
+      <div style="flex:2">
+        <div class="today-intent-text">✨ TODAY'S INTENTION</div>
+        <div class="intention-buttons" id="moodContainer">
+          <button data-mood="Tired" class="mood-chip">😴 Tired</button>
+          <button data-mood="Meh" class="mood-chip">😐 Meh</button>
+          <button data-mood="Good" class="mood-chip">😊 Good</button>
+          <button data-mood="Energized" class="mood-chip">⚡ Energized</button>
+          <button data-mood="Anxious" class="mood-chip">🌊 Anxious</button>
+          <button data-mood="Scattered" class="mood-chip">🌀 Scattered</button>
+        </div>
+        <p id="selectedIntentionMsg" style="margin-top: 12px; font-size:0.8rem; color:#5d6f7e;"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABS: Year at Glance, ADHD Wellness, ADHD Productivity, Monthly, Finance, Reflection -->
+  <div class="tab-nav">
+    <button class="tab-btn active" data-tab="overview">📅 Year at a Glance</button>
+    <button class="tab-btn" data-tab="wellness">🧘 ADHD Wellness Tools</button>
+    <button class="tab-btn" data-tab="productivity">⚡ ADHD Productivity</button>
+    <button class="tab-btn" data-tab="monthly">🗓 Monthly Calendars & Trackers</button>
+    <button class="tab-btn" data-tab="finance">💰 Finance & Subscriptions</button>
+    <button class="tab-btn" data-tab="reflection">✨ Monthly Reflection (Jan)</button>
+  </div>
+
+  <!-- ========= YEAR AT A GLANCE ========= -->
+  <div id="overview" class="tab-pane active-pane">
+    <div class="section-card">
+      <div class="section-title">📆 2026 YEAR AT A GLANCE</div>
+      <div class="grid-2col">
+        <div><h3>🗓️ 2026 Calendar & Key Dates</h3><p>Q1: Jan-Mar | Q2: Apr-Jun | Q3: Jul-Sep | Q4: Oct-Dec</p><div style="background:#fafcff; border-radius:24px; padding:16px;"><div style="display:flex; gap:12px; flex-wrap:wrap;">Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec</div><hr><strong>Key Dates:</strong> Jan 1, MLK, Equinox, Solstice, ADHD Awareness Month</div></div>
+        <div><h3>🎯 VISION BOARD 2026</h3><textarea class="journal-textarea" rows="4" placeholder="Your vision, affirmations, dreams..."></textarea></div>
+      </div>
+      <div class="grid-2col" style="margin-top:20px;"><div><strong>Q1 Focus</strong><input type="text" class="journal-textarea" placeholder="Goals Q1"></div><div><strong>Q2 Focus</strong><input type="text" class="journal-textarea" placeholder="Goals Q2"></div><div><strong>Q3 Focus</strong><input type="text" class="journal-textarea" placeholder="Goals Q3"></div><div><strong>Q4 Focus</strong><input type="text" class="journal-textarea" placeholder="Goals Q4"></div></div>
+      <div><strong>2026 Reflection space:</strong><textarea class="journal-textarea" rows="2" placeholder="Intentions for the year..."></textarea></div>
+    </div>
+  </div>
+
+  <!-- ========= ADHD WELLNESS TOOLS ========= -->
+  <div id="wellness" class="tab-pane">
+    <div class="section-card">
+      <div class="section-title">🌱 ADHD WELLNESS TOOLS</div>
+      <div class="grid-2col">
+        <div><strong>🧠 ADHD Daily Journal</strong><textarea class="journal-textarea" rows="2" placeholder="Today's focus, energy, hurdles..."></textarea></div>
+        <div><strong>🌅 Morning Anxiety Journal</strong><textarea class="journal-textarea" rows="2" placeholder="Morning worries & grounding"></textarea></div>
+        <div><strong>🌙 Evening Anxiety Journal</strong><textarea class="journal-textarea" rows="2" placeholder="Release thoughts before bed"></textarea></div>
+        <div><strong>🙏 Gratitude Journal</strong><textarea class="journal-textarea" rows="2" placeholder="3 things I'm grateful for..."></textarea></div>
+        <div><strong>✨ Manifestation Journal</strong><input type="text" class="journal-textarea" placeholder="I am manifesting..."></div>
+        <div><strong>🛤️ Life Changes</strong><textarea class="journal-textarea" rows="2" placeholder="Recent shifts & adaptations"></textarea></div>
+      </div>
+      <hr>
+      <div class="grid-2col">
+        <div><strong>🧾 Travel Wishlist</strong><textarea class="journal-textarea" placeholder="Dream destinations"></textarea></div>
+        <div><strong>💪 Self-Care Goals Tracker</strong><div><input type="checkbox"> Meditation <input type="checkbox"> Walk <input type="checkbox"> Hydration</div></div>
+        <div><strong>🥗 Meal Planner & Fitness Log</strong><textarea class="journal-textarea" placeholder="Weekly meal ideas / gym plan"></textarea></div>
+        <div><strong>😴 Sleep Tracker</strong><div><input type="time" id="sleepTime"> → <input type="time" id="wakeTime"> <button id="logSleepBtn" class="small-btn">Log</button><p id="sleepLogDisplay">--</p></div></div>
+        <div><strong>🎭 Mood Tracker</strong><select id="quickMood"><option>😊 Happy</option><option>😐 Neutral</option><option>😔 Tired</option></select><button id="addMoodBtn" class="small-btn">Log mood</button><p id="moodHistory"></p></div>
+        <div><strong>💖 Gratitude Jar</strong><textarea id="gratInput" class="journal-textarea" placeholder="Write a note..."></textarea><button id="addToJarBtn" class="small-btn">Add to Jar</button><ul id="gratJarList"></ul></div>
+        <div><strong>🌟 Inspirational Quotes</strong><p id="inspireQuote">"You've got this."</p><button id="newQuoteBtnWel" class="small-btn">New Quote</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========= ADHD PRODUCTIVITY ========= -->
+  <div id="productivity" class="tab-pane">
+    <div class="section-card">
+      <div class="section-title">⚡ ADHD PRODUCTIVITY TOOLS</div>
+      <div class="grid-2col">
+        <div><strong>🎯 Goal Planner</strong><textarea class="journal-textarea" placeholder="Top 3 goals this quarter"></textarea></div>
+        <div><strong>🏆 30 Day Challenge</strong><input class="journal-textarea" placeholder="Challenge: morning pages, pomodoro"></div>
+        <div><strong>🧠 Mind Map</strong><textarea class="journal-textarea" placeholder="Brain dump / central idea"></textarea></div>
+        <div><strong>🌟 Bucket List</strong><textarea class="journal-textarea" placeholder="Things to do before..."></textarea></div>
+        <div><strong>✅ Habit Tracker (weekly)</strong><div><input type="checkbox"> Morning routine <input type="checkbox"> Deep work <input type="checkbox"> Walk </div><button id="resetHabitWeek" class="small-btn">Reset habits</button></div>
+        <div><strong>📚 Reading Wishlist</strong><textarea class="journal-textarea" placeholder="Books to read"></textarea></div>
+        <div><strong>🎬 Movies & TV Series</strong><textarea class="journal-textarea" placeholder="Watchlist"></textarea></div>
+        <div><strong>🎙️ Podcasts & Videos</strong><textarea class="journal-textarea" placeholder="Favorite ADHD podcasts"></textarea></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========= MONTHLY CALENDARS & TRACKERS ========= -->
+  <div id="monthly" class="tab-pane">
+    <div class="section-card">
+      <div class="section-title">🗓️ MONTHLY CALENDARS + HEALTH TRACKER</div>
+      <p><strong>Select month:</strong> <select id="monthSelect"><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select></p>
+      <div><strong>📌 Mini Calendar Events</strong><div><input type="text" id="monthlyEventInput" placeholder="Add event"><button id="addMonthlyEventBtn" class="small-btn">Add</button><ul id="monthEventList"></ul></div></div>
+      <div><strong>🎨 Monthly Vision Board</strong><textarea id="monthVision" class="journal-textarea" rows="2" placeholder="Visual goals for the month..."></textarea></div>
+      <div><strong>🏥 Health Tracker (daily check)</strong><div id="dynamicHealthGrid" class="tracker-grid" style="display:flex;flex-wrap:wrap;gap:8px;"></div><button id="resetHealthMonthBtn" class="small-btn">Reset Month Checks</button></div>
+    </div>
+    <div class="section-card"><div class="grid-2col"><div><strong>📌 Jan - Jun Overview</strong><textarea class="journal-textarea" placeholder="First half priorities"></textarea></div><div><strong>📌 Jul - Dec Overview</strong><textarea class="journal-textarea" placeholder="Second half intentions"></textarea></div></div></div>
+  </div>
+
+  <!-- ========= FINANCE & SUBSCRIPTIONS ========= -->
+  <div id="finance" class="tab-pane">
+    <div class="section-card">
+      <div class="section-title">💰 FINANCE TOOLS & SUBSCRIPTIONS</div>
+      <div class="grid-2col">
+        <div><strong>📊 Yearly Finances</strong><textarea class="journal-textarea" placeholder="Yearly income, big goals"></textarea></div>
+        <div><strong>📆 Monthly Budget Planner</strong><textarea class="journal-textarea" placeholder="Rent, food, transport..."></textarea></div>
+        <div><strong>💸 Spending Tracker</strong><textarea class="journal-textarea" placeholder="Daily expenses"></textarea></div>
+        <div><strong>🧾 Subscription Tracker</strong><div id="subList"></div><input id="subName" placeholder="Netflix"><input id="subCost" placeholder="$"><button id="addSubBtnFin" class="small-btn">Add Subscription</button><button id="clearSubs" class="small-btn">Clear</button></div>
+        <div><strong>💳 Bill Payment Tracker</strong><textarea class="journal-textarea" placeholder="Due dates & status"></textarea></div>
+        <div><strong>🏦 Debt Payment Tracker</strong><textarea class="journal-textarea" placeholder="Debt name & monthly"></textarea></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========= MONTHLY REFLECTION JANUARY ========= -->
+  <div id="reflection" class="tab-pane">
+    <div class="section-card">
+      <div class="section-title">📝 MONTHLY REFLECTION — JANUARY 2025</div>
+      <div class="grid-2col">
+        <div><strong>🧩 What did I notice in my life, responsibilities, and priorities?</strong><textarea class="journal-textarea" rows="3"></textarea></div>
+        <div><strong>⭐ What went well for me this month?</strong><textarea class="journal-textarea" rows="3"></textarea></div>
+        <div><strong>🌱 Did I make any goals or try new things?</strong><textarea class="journal-textarea" rows="3"></textarea></div>
+        <div><strong>🙏 People I am grateful to:</strong><ol><li><input type="text" placeholder="Name"></li><li><input type="text" placeholder="Name"></li><li><input type="text" placeholder="Name"></li></ol></div>
+      </div>
+      <div><strong>🔮 Goals and intentions for body & mind:</strong><textarea class="journal-textarea" placeholder="Movement, rest, therapy, meditation..."></textarea></div>
+    </div>
+  </div>
+
+  <footer>🔁 All data auto-saved locally — refresh keeps your entries. One day, one focus. You’ve got this.</footer>
+</div>
+
+<script>
+  // ---------- TODAY'S DATE & DAY ----------
+  function updateDayNumber() {
+    const today = new Date();
+    const day = today.getDate();
+    const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const formatted = `${days[today.getDay()]} - ${monthNames[today.getMonth()]} ${today.getFullYear()}`;
+    document.getElementById('currentDay').innerText = day;
+    document.getElementById('currentDateDisplay').innerText = formatted;
+  }
+  updateDayNumber();
+
+  // Mood intention buttons
+  const moodBtns = document.querySelectorAll('.mood-chip');
+  let activeMood = localStorage.getItem('todayMood') || '';
+  moodBtns.forEach(btn => {
+    if(btn.getAttribute('data-mood') === activeMood) btn.classList.add('active');
+    btn.addEventListener('click', () => {
+      moodBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const moodVal = btn.getAttribute('data-mood');
+      localStorage.setItem('todayMood', moodVal);
+      document.getElementById('selectedIntentionMsg').innerHTML = `✨ Today's intention set to: <strong>${moodVal}</strong>`;
+    });
+  });
+  if(activeMood) document.getElementById('selectedIntentionMsg').innerHTML = `✨ Today's intention: <strong>${activeMood}</strong>`;
+
+  // ----- PERSISTENCE & LOCAL STORAGE HELPERS -----
+  function saveAllPlannerData() {
+    const allInputs = document.querySelectorAll('input, textarea, select');
+    const saveObj = {};
+    allInputs.forEach(el => { if(el.id) saveObj[el.id] = el.value; else if(el.classList && el.type==='checkbox') saveObj[`chk_${el.id||Math.random()}`] = el.checked; });
+    localStorage.setItem('adhdPlannerFull', JSON.stringify(saveObj));
+    // subscriptions list
+    const subs = []; document.querySelectorAll('#subList .sub-item').forEach(i => subs.push(i.innerText));
+    localStorage.setItem('subscriptionsArrayVault', JSON.stringify(subs));
+    // gratitude jar
+    const jar = []; document.querySelectorAll('#gratJarList li').forEach(li => jar.push(li.innerText));
+    localStorage.setItem('gratJarVault', JSON.stringify(jar));
+    // monthly events
+    const events = []; document.querySelectorAll('#monthEventList li').forEach(li => events.push(li.innerText));
+    localStorage.setItem('monthlyEventsVault', JSON.stringify(events));
+    // health grid state
+    const healthChecks = {}; document.querySelectorAll('.health-daily-check').forEach(ch => { healthChecks[ch.id] = ch.checked; });
+    localStorage.setItem('healthDailyChecks', JSON.stringify(healthChecks));
+  }
+
+  function loadAllPlannerData() {
+    const saved = localStorage.getItem('adhdPlannerFull');
+    if(saved) {
+      const data = JSON.parse(saved);
+      Object.keys(data).forEach(key => {
+        let el = document.getElementById(key);
+        if(el && el.type === 'checkbox') el.checked = data[key];
+        else if(el) el.value = data[key];
+      });
+    }
+    const subs = localStorage.getItem('subscriptionsArrayVault');
+    if(subs){ const arr = JSON.parse(subs); const container = document.getElementById('subList'); if(container){ container.innerHTML=''; arr.forEach(s => { let div = document.createElement('div'); div.className='sub-item'; div.innerText=s; container.appendChild(div); }); } }
+    const jarSave = localStorage.getItem('gratJarVault');
+    if(jarSave){ const jarArr = JSON.parse(jarSave); const ul = document.getElementById('gratJarList'); if(ul){ ul.innerHTML=''; jarArr.forEach(note => { let li = document.createElement('li'); li.innerText = note; ul.appendChild(li); }); } }
+    const monthlyEv = localStorage.getItem('monthlyEventsVault');
+    if(monthlyEv){ const evArr = JSON.parse(monthlyEv); const eventUl = document.getElementById('monthEventList'); if(eventUl){ eventUl.innerHTML=''; evArr.forEach(ev => { let li = document.createElement('li'); li.innerText = ev; eventUl.appendChild(li); }); } }
+    const healthState = localStorage.getItem('healthDailyChecks');
+    if(healthState){ const hObj = JSON.parse(healthState); Object.keys(hObj).forEach(id => { let cb = document.getElementById(id); if(cb) cb.checked = hObj[id]; }); }
+  }
+
+  // dynamic health tracker
+  function buildHealthTracker(month) {
+    const container = document.getElementById('dynamicHealthGrid');
+    if(!container) return;
+    container.innerHTML = `<strong>${month} daily well-being checks:</strong><div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">`;
+    for(let i=1;i<=28;i++) {
+      const id = `health_${month}_day_${i}`;
+      container.innerHTML += `<div class="habit-day"><label><input type="checkbox" class="health-daily-check" id="${id}"> Day ${i}</label></div>`;
+    }
+    container.innerHTML += `<div><button class="small-btn" id="saveHealthNowBtn">Save</button></div>`;
+    document.getElementById('saveHealthNowBtn')?.addEventListener('click', () => saveAllPlannerData());
+    loadAllPlannerData();
+  }
+
+  // event listeners
+  document.getElementById('monthSelect')?.addEventListener('change', (e) => buildHealthTracker(e.target.value));
+  document.getElementById('logSleepBtn')?.addEventListener('click', () => {
+    const s = document.getElementById('sleepTime')?.value, w = document.getElementById('wakeTime')?.value;
+    document.getElementById('sleepLogDisplay').innerText = `Sleep: ${s} → ${w}`;
+    saveAllPlannerData();
+  });
+  document.getElementById('addMoodBtn')?.addEventListener('click', () => {
+    const moodSel = document.getElementById('quickMood')?.value;
+    const hist = document.getElementById('moodHistory');
+    hist.innerText = (hist.innerText + ' ' + moodSel).trim();
+    saveAllPlannerData();
+  });
+  document.getElementById('addToJarBtn')?.addEventListener('click', () => {
+    const text = document.getElementById('gratInput')?.value;
+    if(text) { let li = document.createElement('li'); li.innerText = text; document.getElementById('gratJarList').appendChild(li); saveAllPlannerData(); }
+  });
+  document.getElementById('newQuoteBtnWel')?.addEventListener('click', () => {
+    const quotes = ["Small steps every day", "Breathe. Focus. Win.", "You're capable", "Embrace your brain"];
+    document.getElementById('inspireQuote').innerText = quotes[Math.floor(Math.random()*quotes.length)];
+  });
+  document.getElementById('addSubBtnFin')?.addEventListener('click', () => {
+    const name = document.getElementById('subName')?.value, cost = document.getElementById('subCost')?.value;
+    if(name) { let div = document.createElement('div'); div.className='sub-item'; div.innerText = `${name} - $${cost||0}`; document.getElementById('subList').appendChild(div); saveAllPlannerData(); }
+  });
+  document.getElementById('clearSubs')?.addEventListener('click', () => { document.getElementById('subList').innerHTML = ''; saveAllPlannerData(); });
+  document.getElementById('addMonthlyEventBtn')?.addEventListener('click', () => {
+    const ev = document.getElementById('monthlyEventInput')?.value;
+    if(ev){ let li = document.createElement('li'); li.innerText = ev; document.getElementById('monthEventList').appendChild(li); saveAllPlannerData(); }
+  });
+  document.getElementById('resetHealthMonthBtn')?.addEventListener('click', () => {
+    document.querySelectorAll('.health-daily-check').forEach(cb => cb.checked = false); saveAllPlannerData();
+  });
+  document.getElementById('resetHabitWeek')?.addEventListener('click', () => {
+    const habitChecks = document.querySelectorAll('#productivity input[type="checkbox"]');
+    habitChecks.forEach(cb => cb.checked = false);
+    saveAllPlannerData();
+  });
+
+  // TABS
+  const btns = document.querySelectorAll('.tab-btn');
+  const panes = document.querySelectorAll('.tab-pane');
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tabId = btn.getAttribute('data-tab');
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      panes.forEach(pane => pane.classList.remove('active-pane'));
+      document.getElementById(tabId)?.classList.add('active-pane');
+    });
+  });
+
+  buildHealthTracker('January');
+  loadAllPlannerData();
+  document.body.addEventListener('change', saveAllPlannerData);
+  document.body.addEventListener('input', (e) => { if(e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') saveAllPlannerData(); });
+</script>
+</body>
+</html>
